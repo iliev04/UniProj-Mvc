@@ -1,0 +1,169 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\FootballClubProject\\FootballClubAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\models\\team.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\models\\team.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\models\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\models\\match.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\controllers\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\controllers\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\controllers\\matchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\controllers\\matchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|d:\\footballclubproject\\footballclubapi\\footballclubapi\\models\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8EBB8639-E946-48E9-9F40-163B1F1F5501}|FootballClubAPI\\FootballClubAPI.csproj|solutionrelative:footballclubapi\\models\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\User.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Models\\User.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\User.cs",
+              "RelativeToolTip": "FootballClubAPI\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:51:03.586Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Match.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\Match.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Models\\Match.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\Match.cs",
+              "RelativeToolTip": "FootballClubAPI\\Models\\Match.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAvwBoAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:49:05.09Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TeamController.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\TeamController.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Controllers\\TeamController.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\TeamController.cs",
+              "RelativeToolTip": "FootballClubAPI\\Controllers\\TeamController.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:50:38.71Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PlayerController.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\PlayerController.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Controllers\\PlayerController.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\PlayerController.cs",
+              "RelativeToolTip": "FootballClubAPI\\Controllers\\PlayerController.cs",
+              "ViewState": "AgIAAKkAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:50:18.829Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Controllers\\AuthController.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "FootballClubAPI\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:50:10.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Player.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\Player.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Models\\Player.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\Player.cs",
+              "RelativeToolTip": "FootballClubAPI\\Models\\Player.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBoAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:49:35.441Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Team.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\Team.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Models\\Team.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Models\\Team.cs",
+              "RelativeToolTip": "FootballClubAPI\\Models\\Team.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwAoAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:49:29.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "FootballClubAPI\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAYwB4AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-27T12:38:23.771Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MatchController.cs",
+              "DocumentMoniker": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\MatchController.cs",
+              "RelativeDocumentMoniker": "FootballClubAPI\\Controllers\\MatchController.cs",
+              "ToolTip": "D:\\FootballClubProject\\FootballClubAPI\\FootballClubAPI\\Controllers\\MatchController.cs",
+              "RelativeToolTip": "FootballClubAPI\\Controllers\\MatchController.cs",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAwwLUAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-26T21:16:20.257Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

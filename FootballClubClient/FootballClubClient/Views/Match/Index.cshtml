@@ -1,0 +1,100 @@
+﻿@model IEnumerable<FootballClubClient.Models.MatchViewModel>
+
+@{
+    ViewData["Title"] = "All Matches";
+}
+
+<style>
+    body {
+        background-color: #f0f8f5;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-success"><i class="fa-solid fa-futbol"></i> All Matches</h2>
+
+    <form method="get" asp-action="Index" class="row g-3 mb-3 justify-content-center">
+        <div class="col-auto">
+            <input type="text" name="stadium" class="form-control" placeholder="Stadium" value="@ViewBag.StadiumFilter" />
+        </div>
+        <div class="col-auto">
+            <input type="number" name="homeGoals" class="form-control" placeholder="Home Goals" value="@ViewBag.HomeGoalsFilter" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-success">
+                <i class="fa fa-search"></i> Search
+            </button>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-action="Create" class="btn btn-outline-success rounded-pill px-4">
+            <i class="fa fa-plus"></i> Add New Match
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover shadow-sm bg-white">
+            <thead class="table-success text-center">
+                <tr>
+                    <th>Date</th>
+                    <th>Stadium</th>
+                    <th>Home Team</th>
+                    <th>Away Team</th>
+                    <th>Score</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var match in Model)
+                {
+                    <tr>
+                        <td>@match.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@match.Stadium</td>
+                        <td>
+                            @{
+                                var team1 = ((List<TeamViewModel>)ViewBag.Teams)
+                                .FirstOrDefault(t => t.Id == match.HomeTeamId);
+                                @team1?.Name
+                            }
+                        </td>
+                        <td>
+                            @{
+                                var team2 = ((List<TeamViewModel>)ViewBag.Teams)
+                                .FirstOrDefault(t => t.Id == match.AwayTeamId);
+                                @team2?.Name
+                            }
+                        </td>
+                        <td>@match.HomeGoals - @match.AwayGoals</td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@match.Id" class="btn btn-outline-info btn-sm me-1 rounded-pill">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@match.Id" class="btn btn-outline-warning btn-sm me-1 rounded-pill">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@match.Id" class="btn btn-outline-danger btn-sm rounded-pill">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center mt-4">
+            <nav>
+                <ul class="pagination">
+                    @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link"
+                               href="@Url.Action("Index", new { page = i, stadium = ViewBag.StadiumFilter })">
+                                @i
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+﻿@model CreateTeamViewModel
+
+@{
+    ViewData["Title"] = "Create Team";
+}
+
+<style>
+    body {
+        background-color: #f0f8f5;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white text-center rounded-top-4">
+                    <h3><i class="fas fa-plus-circle"></i> Create New Team</h3>
+                </div>
+
+                <div class="card-body p-4 bg-light">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Team Name</label>
+                            <input asp-for="Name" class="form-control" placeholder="Enter team name" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="AgeGroup" class="form-label fw-bold">Age Group</label>
+                            <input asp-for="AgeGroup" class="form-control" placeholder="e.g. U18, U21, Senior" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CoachName" class="form-label fw-bold">Coach Name</label>
+                            <input asp-for="CoachName" class="form-control" placeholder="Enter coach name" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Country" class="form-label fw-bold">Country</label>
+                            <input asp-for="Country" class="form-control" placeholder="Enter country" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Founded" class="form-label fw-bold">Founded</label>
+                            <input asp-for="Founded" class="form-control" type="date" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Budget" class="form-label fw-bold">Budget</label>
+                            <input asp-for="Budget" class="form-control" type="number" placeholder="Enter budget in $" />
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm">
+                                <i class="fas fa-check-circle"></i> Create
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

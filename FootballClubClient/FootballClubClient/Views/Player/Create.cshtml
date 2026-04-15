@@ -1,0 +1,87 @@
+﻿@model FootballClubClient.Models.CreatePlayerViewModel
+
+@{
+    ViewData["Title"] = "Create Player";
+}
+
+<style>
+    body {
+        background-color: #f0f8f5;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white text-center rounded-top-4">
+                    <h3><i class="fas fa-user-plus"></i> Create New Player</h3>
+                </div>
+
+                <div class="card-body p-4 bg-light">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <label asp-for="FirstName" class="form-label fw-bold">First Name</label>
+                            <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
+                            <span asp-validation-for="FirstName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="LastName" class="form-label fw-bold">Last Name</label>
+                            <input asp-for="LastName" class="form-control" placeholder="Enter last name" />
+                            <span asp-validation-for="LastName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BirthDate" class="form-label fw-bold">Birth Date</label>
+                            <input asp-for="BirthDate" type="date" class="form-control" />
+                            <span asp-validation-for="BirthDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Position" class="form-label fw-bold">Position</label>
+                            <input asp-for="Position" class="form-control" placeholder="e.g. Midfielder" />
+                            <span asp-validation-for="Position" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="JerseyNumber" class="form-label fw-bold">Jersey Number</label>
+                            <input asp-for="JerseyNumber" type="number" class="form-control" placeholder="e.g. 10" />
+                            <span asp-validation-for="JerseyNumber" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MarketValue" class="form-label fw-bold">Market Value</label>
+                            <input asp-for="MarketValue" type="number" step="0.01" class="form-control" placeholder="e.g. 5000000" />
+                            <span asp-validation-for="MarketValue" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="TeamId" class="form-label fw-bold">Team</label>
+                            <select asp-for="TeamId" asp-items="@(new SelectList(ViewBag.Teams, "Id", "Name"))" class="form-select">
+                                <option value="">-- Select a team --</option>
+                            </select>
+                            <span asp-validation-for="TeamId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm">
+                                <i class="fas fa-check-circle"></i> Create
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill">
+                                <i class="fas fa-arrow-left"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

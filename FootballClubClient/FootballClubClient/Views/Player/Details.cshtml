@@ -1,0 +1,66 @@
+﻿@model FootballClubClient.Models.PlayerViewModel
+@using FootballClubClient.Models
+
+@{
+    ViewData["Title"] = "Player Details";
+}
+
+<style>
+    body {
+        background-color: #f0f8f5;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-success text-white text-center rounded-top-4">
+                    <h3><i class="fas fa-user"></i> Player Details</h3>
+                </div>
+
+                <div class="card-body bg-light p-4">
+                    <dl class="row">
+                        <dt class="col-sm-4 text-success fw-bold">First Name</dt>
+                        <dd class="col-sm-8">@Model.FirstName</dd>
+
+                        <dt class="col-sm-4 text-success fw-bold">Last Name</dt>
+                        <dd class="col-sm-8">@Model.LastName</dd>
+
+                        <dt class="col-sm-4 text-success fw-bold">Birth Date</dt>
+                        <dd class="col-sm-8">@Model.BirthDate.ToString("yyyy-MM-dd")</dd>
+
+                        <dt class="col-sm-4 text-success fw-bold">Position</dt>
+                        <dd class="col-sm-8">@Model.Position</dd>
+
+                        <dt class="col-sm-4 text-success fw-bold">Jersey Number</dt>
+                        <dd class="col-sm-8">@Model.JerseyNumber</dd>
+
+                        <dt class="col-sm-4 text-success fw-bold">Market Value</dt>
+                        <dd class="col-sm-8">@Model.MarketValue.ToString("F2") €</dd>
+
+                        <dt class="col-sm-4 text-success fw-bold">Team</dt>
+                        <dd class="col-sm-8">
+                            @{
+                                var team = ((List<TeamViewModel>)ViewBag.Teams)
+                                .FirstOrDefault(t => t.Id == Model.TeamId);
+                                @team?.Name
+                            }
+                        </dd>
+                    </dl>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg rounded-pill shadow-sm">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-pill">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

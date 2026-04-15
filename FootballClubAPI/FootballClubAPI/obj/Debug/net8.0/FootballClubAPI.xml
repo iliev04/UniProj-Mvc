@@ -1,0 +1,527 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>FootballClubAPI</name>
+    </assembly>
+    <members>
+        <member name="T:FootballClubAPI.Controllers.AuthController">
+            <summary>
+            Контролер за регистрация и влизане на потребители.
+            </summary>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.AuthController.Register(FootballClubAPI.Models.Auth.RegisterDto)">
+            <summary>
+            Регистрира нов потребител.
+            </summary>
+            <param name="dto">Данни за регистрация.</param>
+            <returns>Съобщение за успех или грешка.</returns>
+            <response code="200">Успешна регистрация.</response>
+            <response code="400">Потребителското име вече съществува.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.AuthController.Login(FootballClubAPI.Models.Auth.LoginDto)">
+            <summary>
+            Вход на съществуващ потребител.
+            </summary>
+            <param name="dto">Данни за вход.</param>
+            <returns>JWT токен при успех.</returns>
+            <response code="200">Успешно влизане.</response>
+            <response code="401">Невалидни идентификационни данни.</response>
+        </member>
+        <member name="T:FootballClubAPI.Controllers.MatchController">
+            <summary>
+            Контролер за управление на футболни мачове.
+            Предоставя CRUD операции и търсене с филтри.
+            </summary>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.MatchController.GetMatches">
+            <summary>
+            Връща списък с всички мачове.
+            </summary>
+            <returns>Списък с обекти от тип Match.</returns>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.MatchController.GetMatch(System.Int32)">
+            <summary>
+            Връща мач по неговото ID.
+            </summary>
+            <param name="id">Уникален идентификатор на мача.</param>
+            <returns>Обект от тип Match или NotFound, ако не съществува.</returns>
+            <response code="200">Мачът е намерен успешно.</response>
+            <response code="404">Мачът не е намерен.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.MatchController.CreateMatch(FootballClubAPI.Dto.CreateMatchDto)">
+            <summary>
+            Създава нов мач.
+            </summary>
+            <param name="dto">DTO с информация за мача.</param>
+            <returns>Създаденият мач и статус 201.</returns>
+            <response code="201">Мачът е създаден успешно.</response>
+            <response code="400">Невалидни данни или несъществуващи отбори.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.MatchController.UpdateMatch(System.Int32,FootballClubAPI.Dto.UpdateMatchDto)">
+            <summary>
+            Обновява информация за съществуващ мач.
+            </summary>
+            <param name="id">ID на мача.</param>
+            <param name="dto">DTO с новите стойности.</param>
+            <returns>Status 204 при успех или NotFound.</returns>
+            <response code="204">Мачът е обновен успешно.</response>
+            <response code="400">Несъществуващ отбор или невалидни данни.</response>
+            <response code="404">Мачът не е намерен.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.MatchController.DeleteMatch(System.Int32)">
+            <summary>
+            Изтрива мач по неговото ID.
+            </summary>
+            <param name="id">ID на мача за изтриване.</param>
+            <returns>Status 204 при успех или NotFound.</returns>
+            <response code="204">Мачът е изтрит успешно.</response>
+            <response code="404">Мачът не е намерен.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.MatchController.SearchMatches(System.String,System.Nullable{System.Int32},System.String,System.Boolean,System.Int32,System.Int32)">
+            <summary>
+            Търси мачове по стадион и брой голове на домакина, със сортиране и странициране.
+            </summary>
+            <param name="stadium">Име на стадиона (по избор).</param>
+            <param name="homeGoals">Брой голове на домакина (по избор).</param>
+            <param name="sortBy">Поле за сортиране (напр. date, stadium, homegoals, awaygoals).</param>
+            <param name="ascending">Сортиране във възходящ ред (true) или низходящ (false).</param>
+            <param name="page">Номер на страницата (>= 1).</param>
+            <param name="pageSize">Брой елементи на страница (>= 1).</param>
+            <returns>Резултат от търсенето със странициране и общ брой.</returns>
+            <response code="200">Успешно извличане на резултатите.</response>
+            <response code="400">Невалидни параметри за странициране.</response>
+        </member>
+        <member name="T:FootballClubAPI.Controllers.PlayerController">
+            <summary>
+            Контролер за управление на футболисти.
+            Предоставя CRUD операции и търсене с филтри.
+            </summary>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.PlayerController.GetPlayers">
+            <summary>
+            Връща списък с всички футболисти.
+            </summary>
+            <returns>Списък с обекти от тип Player.</returns>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.PlayerController.GetPlayer(System.Int32)">
+            <summary>
+            Връща футболист по неговото ID.
+            </summary>
+            <param name="id">Уникален идентификатор на футболиста.</param>
+            <returns>Обект от тип Player или NotFound, ако не съществува.</returns>
+            <response code="200">Футболистът е намерен успешно.</response>
+            <response code="404">Футболистът не е намерен.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.PlayerController.CreatePlayer(FootballClubAPI.Dto.CreatePlayerDto)">
+            <summary>
+            Създава нов футболист.
+            </summary>
+            <param name="dto">DTO с информация за футболиста.</param>
+            <returns>Създаденият футболист и статус 201.</returns>
+            <response code="201">Футболистът е създаден успешно.</response>
+            <response code="400">Невалидни данни или несъществуващ отбор.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.PlayerController.UpdatePlayer(System.Int32,FootballClubAPI.Dto.UpdatePlayerDto)">
+            <summary>
+            Обновява информация за съществуващ футболист.
+            </summary>
+            <param name="id">ID на футболиста.</param>
+            <param name="dto">DTO с новите стойности.</param>
+            <returns>Status 204 при успех или NotFound.</returns>
+            <response code="204">Футболистът е обновен успешно.</response>
+            <response code="400">Несъществуващ отбор или невалидни данни.</response>
+            <response code="404">Футболистът не е намерен.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.PlayerController.DeletePlayer(System.Int32)">
+            <summary>
+            Изтрива футболист по неговото ID.
+            </summary>
+            <param name="id">ID на футболиста за изтриване.</param>
+            <returns>Status 204 при успех или NotFound.</returns>
+            <response code="204">Футболистът е изтрит успешно.</response>
+            <response code="404">Футболистът не е намерен.</response>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.PlayerController.SearchPlayers(System.String,System.Nullable{System.Int32},System.String,System.Boolean,System.Int32,System.Int32)">
+            <summary>
+            Търси футболисти по позиция и номер, със сортиране и странициране.
+            </summary>
+            <param name="position">Позиция на играча (по избор).</param>
+            <param name="jerseyNumber">Номер на фланелката (по избор).</param>
+            <param name="sortBy">Поле за сортиране (напр. firstname, lastname, marketvalue).</param>
+            <param name="ascending">Сортиране във възходящ ред (true) или низходящ (false).</param>
+            <param name="page">Номер на страницата (>= 1).</param>
+            <param name="pageSize">Брой елементи на страница (>= 1).</param>
+            <returns>Резултат от търсенето със странициране и общ брой.</returns>
+            <response code="200">Успешно извличане на резултатите.</response>
+            <response code="400">Невалидни параметри за странициране.</response>
+        </member>
+        <member name="T:FootballClubAPI.Controllers.TeamController">
+            <summary>
+            Контролер за управление на футболни отбори.
+            Предоставя CRUD операции и търсене с филтри.
+            </summary>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.TeamController.GetTeams">
+            <summary>
+            Връща списък с всички отбори.
+            </summary>
+            <returns>Списък с обекти от тип Team.</returns>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.TeamController.GetTeam(System.Int32)">
+            <summary>
+            Връща отбор по неговото ID.
+            </summary>
+            <param name="id">Уникален идентификатор на отбора.</param>
+            <returns>Отбор или NotFound, ако не съществува.</returns>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.TeamController.CreateTeam(FootballClubAPI.Dto.CreateTeamDto)">
+            <summary>
+            Създава нов отбор.
+            </summary>
+            <param name="dto">DTO с информация за новия отбор.</param>
+            <returns>Създаденият отбор и статус 201.</returns>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.TeamController.UpdateTeam(System.Int32,FootballClubAPI.Dto.UpdateTeamDto)">
+            <summary>
+            Обновява съществуващ отбор по ID.
+            </summary>
+            <param name="id">ID на отбора за обновяване.</param>
+            <param name="dto">DTO с новите стойности.</param>
+            <returns>Status 204 при успех или NotFound.</returns>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.TeamController.DeleteTeam(System.Int32)">
+            <summary>
+            Изтрива отбор по неговото ID.
+            </summary>
+            <param name="id">ID на отбора за изтриване.</param>
+            <returns>Status 204 при успех или NotFound.</returns>
+        </member>
+        <member name="M:FootballClubAPI.Controllers.TeamController.SearchTeams(System.String,System.String,System.String,System.Boolean,System.Int32,System.Int32)">
+            <summary>
+            Търси отбори по име и държава, със сортиране и странициране.
+            </summary>
+            <param name="name">Име на отбора (по избор).</param>
+            <param name="country">Държава на отбора (по избор).</param>
+            <param name="sortBy">Поле за сортиране (напр. name, country, budget).</param>
+            <param name="ascending">Сортиране във възходящ ред (true) или низходящ (false).</param>
+            <param name="page">Номер на страницата (>= 1).</param>
+            <param name="pageSize">Брой елементи на страница (>= 1).</param>
+            <returns>Резултат от търсенето със странициране и общ брой.</returns>
+        </member>
+        <member name="T:FootballClubAPI.Dto.CreateMatchDto">
+            <summary>
+            Данни за създаване на нов мач.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateMatchDto.HomeTeamId">
+            <summary>
+            ID на домакинския отбор.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateMatchDto.AwayTeamId">
+            <summary>
+            ID на гостуващия отбор.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateMatchDto.Date">
+            <summary>
+            Дата на провеждане на мача.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateMatchDto.Stadium">
+            <summary>
+            Име на стадиона, на който ще се проведе мачът.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateMatchDto.HomeGoals">
+            <summary>
+            Брой отбелязани голове от домакина.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateMatchDto.AwayGoals">
+            <summary>
+            Брой отбелязани голове от госта.
+            </summary>
+        </member>
+        <member name="T:FootballClubAPI.Dto.CreatePlayerDto">
+            <summary>
+            Данни за създаване на нов футболист.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreatePlayerDto.FirstName">
+            <summary>
+            Собствено име на футболиста.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreatePlayerDto.LastName">
+            <summary>
+            Фамилно име на футболиста.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreatePlayerDto.BirthDate">
+            <summary>
+            Дата на раждане.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreatePlayerDto.Position">
+            <summary>
+            Позиция на терена.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreatePlayerDto.JerseyNumber">
+            <summary>
+            Номер на фланелката.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreatePlayerDto.MarketValue">
+            <summary>
+            Пазарна стойност.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreatePlayerDto.TeamId">
+            <summary>
+            ID на отбора, в който играе футболистът.
+            </summary>
+        </member>
+        <member name="T:FootballClubAPI.Dto.CreateTeamDto">
+            <summary>
+            Данни за създаване на нов футболен отбор.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateTeamDto.Name">
+            <summary>
+            Име на отбора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateTeamDto.AgeGroup">
+            <summary>
+            Възрастова група.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateTeamDto.CoachName">
+            <summary>
+            Име на треньора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateTeamDto.Country">
+            <summary>
+            Държава на отбора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateTeamDto.Founded">
+            <summary>
+            Дата на основаване на отбора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.CreateTeamDto.Budget">
+            <summary>
+            Бюджет на отбора.
+            </summary>
+        </member>
+        <member name="T:FootballClubAPI.Dto.UpdateMatchDto">
+            <summary>
+            Данни за редактиране на съществуващ мач.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateMatchDto.Date">
+            <summary>
+            Дата на провеждане на мача.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateMatchDto.Stadium">
+            <summary>
+            Име на стадиона, на който се провежда мачът.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateMatchDto.HomeGoals">
+            <summary>
+            Брой отбелязани голове от домакина.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateMatchDto.AwayGoals">
+            <summary>
+            Брой отбелязани голове от госта.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateMatchDto.HomeTeamId">
+            <summary>
+            ID на домакинския отбор.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateMatchDto.AwayTeamId">
+            <summary>
+            ID на гостуващия отбор.
+            </summary>
+        </member>
+        <member name="T:FootballClubAPI.Dto.UpdatePlayerDto">
+            <summary>
+            Данни за редактиране на съществуващ футболист.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdatePlayerDto.FirstName">
+            <summary>
+            Собствено име на футболиста.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdatePlayerDto.LastName">
+            <summary>
+            Фамилно име на футболиста.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdatePlayerDto.BirthDate">
+            <summary>
+            Дата на раждане.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdatePlayerDto.Position">
+            <summary>
+            Позиция на терена.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdatePlayerDto.JerseyNumber">
+            <summary>
+            Номер на фланелката.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdatePlayerDto.MarketValue">
+            <summary>
+            Пазарна стойност.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdatePlayerDto.TeamId">
+            <summary>
+            ID на отбора, в който играе футболистът.
+            </summary>
+        </member>
+        <member name="T:FootballClubAPI.Dto.UpdateTeamDto">
+            <summary>
+            Данни за редактиране на съществуващ футболен отбор.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateTeamDto.Name">
+            <summary>
+            Име на отбора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateTeamDto.AgeGroup">
+            <summary>
+            Възрастова група.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateTeamDto.CoachName">
+            <summary>
+            Име на треньора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateTeamDto.Country">
+            <summary>
+            Държава на отбора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateTeamDto.Founded">
+            <summary>
+            Дата на основаване на отбора.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Dto.UpdateTeamDto.Budget">
+            <summary>
+            Бюджет на отбора.
+            </summary>
+        </member>
+        <member name="T:FootballClubAPI.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:FootballClubAPI.Migrations.AddApplicationUser">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.AddApplicationUser.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.AddApplicationUser.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.AddApplicationUser.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:FootballClubAPI.Migrations.AddMigrationp">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.AddMigrationp.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.AddMigrationp.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.AddMigrationp.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:FootballClubAPI.Migrations.azsam">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.azsam.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.azsam.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.azsam.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:FootballClubAPI.Migrations.newdate">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.newdate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.newdate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:FootballClubAPI.Migrations.newdate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:FootballClubAPI.Models.Auth.LoginDto">
+            <summary>
+            Данни за вход в системата.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Models.Auth.LoginDto.Username">
+            <summary>
+            Потребителско име.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Models.Auth.LoginDto.Password">
+            <summary>
+            Парола.
+            </summary>
+        </member>
+        <member name="T:FootballClubAPI.Models.Auth.RegisterDto">
+            <summary>
+            Данни за регистрация на нов потребител.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Models.Auth.RegisterDto.Username">
+            <summary>
+            Потребителско име.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Models.Auth.RegisterDto.Email">
+            <summary>
+            Имейл адрес.
+            </summary>
+        </member>
+        <member name="P:FootballClubAPI.Models.Auth.RegisterDto.Password">
+            <summary>
+            Парола (минимум 6 символа).
+            </summary>
+        </member>
+    </members>
+</doc>

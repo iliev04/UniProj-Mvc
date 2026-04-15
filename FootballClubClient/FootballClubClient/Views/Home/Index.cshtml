@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<div class="container d-flex flex-column align-items-center justify-content-center" style="height: 75vh;">
+    <img src="~/images/football icon green.png" alt="Football Club Logo" class="mb-4" style="width: 140px;" />
+
+    <h1 class="display-5 text-center mb-4">Welcome to Football Club Management</h1>
+
+    <div class="d-flex gap-3">
+        <a href="@Url.Action("Register", "Auth")" class="btn btn-primary btn-lg rounded-pill px-4">
+            <i class="fas fa-user-plus"></i> Register
+        </a>
+        <a href="@Url.Action("Login", "Auth")" class="btn btn-success btn-lg rounded-pill px-4">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+    </div>
+</div>

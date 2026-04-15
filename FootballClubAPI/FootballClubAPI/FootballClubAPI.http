@@ -1,0 +1,6 @@
+@FootballClubAPI_HostAddress = http://localhost:5031
+
+GET {{FootballClubAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

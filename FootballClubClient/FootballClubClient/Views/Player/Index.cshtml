@@ -1,0 +1,100 @@
+﻿@model IEnumerable<FootballClubClient.Models.PlayerViewModel>
+@using FootballClubClient.Models
+
+@{
+    ViewData["Title"] = "All Players";
+}
+
+<style>
+    body {
+        background-color: #f0f8f5;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-success"><i class="fa-solid fa-user"></i> All Players</h2>
+
+    <form method="get" asp-action="Index" class="row g-3 mb-3 justify-content-center">
+        <div class="col-auto">
+            <input type="text" name="name" class="form-control" placeholder="First Name" value="@Context.Request.Query["name"]" />
+        </div>
+        <div class="col-auto">
+            <input type="text" name="position" class="form-control" placeholder="Position" value="@Context.Request.Query["position"]" />
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-success">
+                <i class="fa fa-search"></i> Search
+            </button>
+        </div>
+    </form>
+
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-action="Create" class="btn btn-outline-success rounded-pill px-4">
+            <i class="fa fa-plus"></i> Add New Player
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover shadow-sm bg-white">
+            <thead class="table-success text-center">
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Birth Date</th>
+                    <th>Position</th>
+                    <th>Jersey Number</th>
+                    <th>Market Value (€)</th>
+                    <th>Team</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var player in Model)
+                {
+                    <tr>
+                        <td>@player.FirstName</td>
+                        <td>@player.LastName</td>
+                        <td>@player.BirthDate.ToString("yyyy-MM-dd")</td>
+                        <td>@player.Position</td>
+                        <td>@player.JerseyNumber</td>
+                        <td>@player.MarketValue.ToString("F2")</td>
+                        <td>
+                            @{
+                                var team = ((List<TeamViewModel>)ViewBag.Teams)
+                                .FirstOrDefault(t => t.Id == player.TeamId);
+                                @team?.Name
+                            }
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="Details" asp-route-id="@player.Id" class="btn btn-outline-info btn-sm me-1 rounded-pill" title="Details">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@player.Id" class="btn btn-outline-warning btn-sm me-1 rounded-pill" title="Edit">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@player.Id" class="btn btn-outline-danger btn-sm rounded-pill" title="Delete">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="d-flex justify-content-center mt-4">
+            <nav>
+                <ul class="pagination">
+                    @for (int i = 1; i <= (int)ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link"
+                               href="@Url.Action("Index", new { page = i, name = ViewBag.NameFilter, position = ViewBag.PositionFilter })">
+                                @i
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+</div>
